@@ -42,6 +42,27 @@ Read @skill-template.md when:
 
 For classification, layering, grading and reference standards: @skill-standards.md
 
+### Derived Skills — Upstream Baseline Alignment
+
+The `plan-review-*` skills are **二次蒸馏** from [garrytan/gstack](https://github.com/garrytan/gstack)
+(MIT), adapted for opencode. Each distilled SKILL.md records the upstream version
+it was distilled from in frontmatter `metadata.gstack-version`.
+
+**When to check for upstream drift (trigger, then fetch upstream `VERSION` and compare):**
+- User mentions gstack, plan review, or asks to update/sync the plan-review skills
+- Working on agent-skills and touching these skills
+
+**Check procedure (when triggered):**
+1. Compare upstream `VERSION` with the `gstack-version` recorded in each skill's frontmatter
+2. If different, fetch the upstream source skill (`plan-*-review`) and evaluate what changed
+3. The upstream SKILL.md is heavy with gstack infrastructure (preamble/telemetry/
+   gbrain/plan-mode). **Only port genuine methodology**: review sections, cognitive
+   patterns, protocols, question formats. Never port the infra.
+4. After merging, bump `metadata.gstack-version` to the new upstream version.
+
+**Do NOT** build automation (scripts/hooks) for this — it's a manual review workflow
+triggered by the user or this prompt.
+
 ### License
 
 MIT License - See LICENSE.txt

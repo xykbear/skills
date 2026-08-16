@@ -16,6 +16,7 @@ license: MIT
 compatibility: opencode
 metadata:
   source: Derived from garrytan/gstack (MIT) — /plan-eng-review
+  gstack-version: 1.66.0.0
 layer: workflow
 class: analysis
 grade: 3
