@@ -34,6 +34,20 @@ Search FMHY (Free Media Heck Yeah) wiki for free tools, software, and site recom
 - "What are some good password managers?"
 - "Recommend some free proxy tools"
 
+### grilling
+
+Interview the user about their idea, design, or plan until a shared understanding is reached before writing code.
+
+**Use when:**
+- Refining ideas, designing features, or clarifying requirements before coding
+- User wants to think things through first ("grill me", "don't start yet", "clarify before coding")
+- Feature requests or design discussions need structured questioning
+
+**Examples:**
+- "Let's think this through before we start"
+- "Ask me questions to clarify what I need"
+- "Don't start coding yet, let's nail down the design"
+
 ### prompt-creator
 
 Help users create, optimize, and document system prompts (AGENTS.md).
