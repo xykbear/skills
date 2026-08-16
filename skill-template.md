@@ -21,11 +21,14 @@ skills/
 
 ## SKILL.md Format
 
+opencode 只解析 `name` / `description`（必填）+ `license` / `compatibility` / `metadata`（可选），其余字段一律忽略。
+
 ```markdown
 ---
 name: {skill-name}
-description: {One sentence describing when to use this skill. Include trigger phrases.}
+description: Use when ... (opencode 要求的第三人称 + 触发关键词 + 使用场景)
 license: MIT              # Optional
+compatibility: opencode   # Optional
 ---
 
 # {Skill Title}
@@ -52,12 +55,14 @@ license: MIT              # Optional
 - **Use progressive disclosure** — reference supporting files that get read only when needed
 - **Cache external data in references/** — if the skill fetches data from the web, cache it locally
 
-## Description Guidelines (Pushy)
+## Description Guidelines
 
-Write "pushy" descriptions to ensure high trigger rate:
-- Include common trigger phrases users might say
-- Mention specific use cases
-- Be specific about when this skill should activate
+opencode 的 `description` 是技能能否触发的关键，缺省会被过滤：
+
+- **第三人称**：以 "Use when..." 开头，不要写 "I help with..."
+- **前置触发关键词**：把用户最可能说的词/文件名放在最前
+- **限定范围**：仅在某类话题触发的技能用 "Use ONLY when..."，避免相邻话题误触发
+- **一个技能一个职责**：写清楚做什么 + 什么时候用
 
 ## Git Ignore
 

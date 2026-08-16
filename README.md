@@ -62,6 +62,50 @@ Help users create, optimize, and document system prompts (AGENTS.md).
 - "Review my current AGENTS.md for improvements"
 - "What can be extracted from this conversation?"
 
+### plan-review-ceo
+
+CEO/founder-mode plan review. Challenge strategic foundations, find the 10x opportunity, rethink the problem statement, and expand scope when it creates a better product.
+
+**Use when:**
+- You need strategic perspective on a plan before execution
+- Asking "is this ambitious enough", "think bigger", "expand scope"
+- A plan feels like it could be a feature when it should be a product
+
+**Examples:**
+- "Is this plan ambitious enough?"
+- "Review this plan from a strategy perspective"
+- "What's the 10x version of this feature?"
+
+### plan-review-design
+
+Designer's eye plan review. Rates each design dimension 0-10, explains what would make it a 10, then helps improve the plan to get there.
+
+**Use when:**
+- You need UI/UX validation of a plan before implementation
+- Asking for a "design critique" or "design plan review"
+- A plan has UI/UX components that should be reviewed pre-build
+
+**Examples:**
+- "Review the design decisions in this plan"
+- "Is this UI going to feel intentional or generic?"
+- "Rate this plan's design completeness"
+
+### plan-review-eng
+
+Engineering manager-mode plan review. Lock in the execution plan — architecture, data flow, diagrams, edge cases, test coverage, performance.
+
+**Use when:**
+- You need technical validation of a plan before implementation
+- Reviewing architecture, "engineering review", "lock in the plan"
+- About to start coding and want to catch architecture issues first
+
+**Examples:**
+- "Review the architecture of this plan"
+- "Engineering review before I start"
+- "Is this implementation plan solid?"
+
+> These three plan-review skills are derived from [garrytan/gstack](https://github.com/garrytan/gstack) (MIT), adapted for opencode.
+
 ## Usage
 
 Skills are automatically available once installed. The agent will use them when relevant tasks are detected.
