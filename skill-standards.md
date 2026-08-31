@@ -125,8 +125,7 @@ skill-name/
 skill-name/
 ├── SKILL.md              # Entry point + workflow
 ├── scripts/              # Executable scripts
-├── references/           # Reference documents
-└── evals/               # Test cases
+└── references/           # Reference documents
 ```
 
 ---

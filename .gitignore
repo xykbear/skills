@@ -3,3 +3,6 @@ node_modules/
 .DS_Store
 *.swp
 *.swo
+
+# skill eval 工作区（按需运行，不入库）
+skills/*-workspace/

@@ -9,7 +9,6 @@ skills/
     .gitignore            # Optional: skill-specific ignores
     scripts/              # Optional: executable scripts
     references/           # Optional: cached data or reference docs
-    evals/                # Optional: test cases
 ```
 
 ## Naming Conventions
@@ -17,7 +16,6 @@ skills/
 - **Skill directory**: `kebab-case` (e.g., `fmhy-lookup`, `my-new-skill`)
 - **SKILL.md**: Always uppercase, always this exact filename
 - **Scripts**: `kebab-case.sh`
-- **Evals**: `evals/evals.json`
 
 ## SKILL.md Format
 
