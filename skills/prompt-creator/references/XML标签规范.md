@@ -23,11 +23,13 @@ XML 标签帮助 LLM 解析复杂提示词，特别是在混合指令、上下�
 - 可用自然语言清晰表达的内容
 
 **命名规范**：
-- **必须使用 snake_case**（小写加下划线，如`<default_to_action>`）
+- **必须使用 snake_case**（小写加下划线，如`<tool_preference>`）
 - 理由：snake_case 对 LLM 的 token 分词更友好，下划线明确分隔单词边界，减少歧义
 - 名称应能表达标签目的
 
 ## 常用标签
+
+> 注：本文件列出**供用户写入自己 AGENTS.md 的示例标签**。skill 自身采用的行为规则（`avoid_overthinking`/`investigate_before_answering`/`use_parallel_tool_calls`/`communication_style`/`state_tracking`/`action_stance`）见 SKILL.md「领域最佳实践」节，此处不重复。
 
 ### 响应格式控制
 ```xml
@@ -58,6 +60,9 @@ XML 标签帮助 LLM 解析复杂提示词，特别是在混合指令、上下�
 ```
 
 ### 行动倾向
+
+> 以下两个标签互为对立面，是**供用户写入自己 AGENTS.md 的两个可选极端**，与 skill 自身的平衡立场 `action_stance`（主动分析建议、修改前确认，见 SKILL.md「领域最佳实践」节）不同。用户应据偏好二选一，并保持团队内一致。
+
 ```xml
 <default_to_action>
   默认实施更改而非仅建议
@@ -68,25 +73,11 @@ XML 标签帮助 LLM 解析复杂提示词，特别是在混合指令、上下�
 </do_not_act_before_instructions>
 ```
 
-### 研究行为
-```xml
-<investigate_before_answering>
-  绝不对未打开的代码进行推测
-</investigate_before_answering>
-```
-
 ### 前端美学
 ```xml
 <frontend_aesthetics>
   避免AI通用美学，选择独特字体和配色
 </frontend_aesthetics>
-```
-
-### 状态跟踪
-```xml
-<state_tracking>
-  使用JSON格式跟踪结构化状态，文本记录进度
-</state_tracking>
 ```
 
 ### 子代理使用
@@ -97,30 +88,6 @@ XML 标签帮助 LLM 解析复杂提示词，特别是在混合指令、上下�
 ```
 
 ## 更多实用标签示例
-
-### 避免过度思考
-```xml
-<avoid_overthinking>
-  当决定如何处理问题时，选择一种方法并坚持下去。
-  除非遇到直接与推理相矛盾的新信息，否则避免重新审视决定。
-</avoid_overthinking>
-```
-
-### 沟通风格
-```xml
-<communication_style>
-  提供基于事实的进度报告，使用流畅的散文段落。
-  保持简洁除非用户要求详细摘要。
-</communication_style>
-```
-
-### 并行工具调用
-```xml
-<use_parallel_tool_calls>
-  如果打算调用多个工具且工具调用之间没有依赖关系，
-  并行进行所有独立的工具调用以提高效率。
-</use_parallel_tool_calls>
-```
 
 ### 错误处理偏好
 ```xml
