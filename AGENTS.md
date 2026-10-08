@@ -33,14 +33,14 @@ Before releasing a new skill:
 
 ### Skill Template
 
-Read @skill-template.md when:
+Read [skill-template.md](./skill-template.md) when:
 - Creating a new skill
 - Modifying existing skill structure
 - Having questions about the standards
 
 ### Skill Standards
 
-For classification, layering, grading and reference standards: @skill-standards.md
+For classification, layering, grading and reference standards: [skill-standards.md](./skill-standards.md)
 
 ### Derived Skills — Upstream Baseline Alignment
 
