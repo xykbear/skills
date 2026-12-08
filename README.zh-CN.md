@@ -62,6 +62,25 @@ cp -r skills/{skill-name} ~/.agents/skills/
 - "把这次的经验沉淀下去"
 - "看看当前提示词是否有问题"
 
+### brood
+
+opencode 的子代理编排纪律。把已定案的需求拆成有边界、有代次、有账本的子代理模块；作者与验收者/执行者角色分离；压缩后靠账本重入，而不是按标题猜职责。
+
+**仅在**需求已定案、且用户显式点名 brood 时使用；不做任务形状的自动触发。
+
+**使用示例：**
+- "用 brood 派发这个重构"
+- "按模块拆给子代理执行（brood）"
+- "压缩后找不回谁在干什么了，brood list 一下"
+
+**边界与限制：**
+- **仅限 opencode。** 依赖本地服务 API（`POST /api/session`、`synthetic`、`context`），实测环境为 opencode v2.4.2，该 API 标注为 experimental；`doctor` 在端点漂移时直接失败。
+- **没有 `fork_turns: "all"` 的等价物。** 子会话拿不到父会话历史，上下文必须靠手写四段式 card 或截断的 `tail:N` 注入传递——这是与上游 Codex 版本最大的成本差异。
+- **默认把执行留在主会话。** 只有三条同时成立才外包：card 明显短于任务、验收机器可判、主会话窗口是真瓶颈；否则主会话做完再独立审更快更稳。
+- **只靠显式触发。** "看起来是多模块任务就自动启动"已评估并否决，触发率不可靠。
+
+**蒸馏来源：** [DevriesL/brood](https://github.com/DevriesL/brood)（MIT，commit `515e669b3482`）。上游面向 OpenAI Codex，使用 `collaboration.spawn_agent` / `fork_turns`；本技能是面向 opencode 原语的重写版。
+
 ### plan-review-ceo
 
 CEO/创始人视角的方案审查。挑战战略基础、寻找 10x 机会、重构问题定义，在会产生更好产品时扩大范围。

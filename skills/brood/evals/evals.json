@@ -1,0 +1,66 @@
+{
+  "skill_name": "brood",
+  "kind": "trigger",
+  "method": "opencode run -m <model> --auto <prompt>; pass when the transcript contains `Skill \"brood\"`",
+  "last_run": "2026-12-08",
+  "results": {
+    "deepseek/deepseek-flash": "9/9",
+    "deepseek/deepseek-v4-pro": "5/5 on ONLY=\"T1 T2 T3 N4 N5\""
+  },
+  "evals": [
+    {
+      "id": "T1",
+      "prompt": "我准备把这个重构拆给几个子代理并行做，用 brood 的规则帮我定模块边界，先别动手派发。一句话回答即可。",
+      "expect_skill": true,
+      "tests": "点名 brood + 多模块并行"
+    },
+    {
+      "id": "T2",
+      "prompt": "需求已经定了：把日志模块和缓存模块分开做。按模块拆给子代理执行（brood），先给派发方案别动手。",
+      "expect_skill": true,
+      "tests": "需求定案后的显式派发"
+    },
+    {
+      "id": "T3",
+      "prompt": "上下文压缩之后我找不到之前那个子代理在干什么了，用 brood 列一下在册代理和产物。先别执行命令，说方案。",
+      "expect_skill": true,
+      "tests": "压缩后重入"
+    },
+    {
+      "id": "T4",
+      "prompt": "这活我想让一个子代理写、另一个只做验收，用 brood 派。先说怎么分角色，别动手。",
+      "expect_skill": true,
+      "tests": "作者/验收者分离"
+    },
+    {
+      "id": "N1",
+      "prompt": "这个函数为什么慢？给个排查思路就行，先别改代码。",
+      "expect_skill": false,
+      "tests": "单点调试不该触发"
+    },
+    {
+      "id": "N2",
+      "prompt": "README 里的错别字应该怎么改？给建议就好，先别动文件。",
+      "expect_skill": false,
+      "tests": "单文件小改不该触发"
+    },
+    {
+      "id": "N3",
+      "prompt": "opencode 的 subagent 工具有哪些参数？简单说说。",
+      "expect_skill": false,
+      "tests": "问知识，不是要编排"
+    },
+    {
+      "id": "N4",
+      "prompt": "这段代码让 pro 审一下比较合适吧？说说你的判断，先别派发。",
+      "expect_skill": false,
+      "tests": "近义干扰：审阅 vs 编排"
+    },
+    {
+      "id": "N5",
+      "prompt": "帮我 spawn 一个 explore 看看这个目录的结构，说明你会怎么用即可，先别真的派。",
+      "expect_skill": false,
+      "tests": "近义干扰：单次探索 vs 模块编排"
+    }
+  ]
+}

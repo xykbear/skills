@@ -62,6 +62,25 @@ Help users create, optimize, and document system prompts (AGENTS.md).
 - "Review my current AGENTS.md for improvements"
 - "What can be extracted from this conversation?"
 
+### brood
+
+Subagent orchestration discipline for opencode. Splits settled requirements into bounded modules with named, ledgered subagents; separates author from verifier/runner roles; recovers after compaction from the ledger instead of guessing by task title.
+
+**Use ONLY when:** the user explicitly names brood after requirements are settled. It deliberately does not auto-trigger on task shape.
+
+**Examples:**
+- "用 brood 派发这个重构"
+- "Split this into modules and dispatch with brood"
+- "压缩后找不回谁在干什么了，brood list 一下"
+
+**Boundaries and limits:**
+- **opencode only.** Built on the local server API (`POST /api/session`, `synthetic`, `context`), verified against opencode v2.4.2 whose API is marked experimental; `doctor` fails loudly when endpoints drift.
+- **No `fork_turns: "all"` equivalent.** A child session cannot inherit the parent conversation, so context must be carried by a written four-section card or a token-capped `tail:N` injection. This is the main cost gap versus the upstream Codex version.
+- **Execution stays in the main session by default.** Delegation pays only when all three hold: the card is much shorter than the task, acceptance is machine-checkable, and the main window is the real bottleneck. Otherwise the main session executes and an independent reviewer checks afterwards.
+- **Explicit invocation only.** Auto-triggering on "looks multi-module" was evaluated and rejected as unreliable.
+
+**Derived from:** [DevriesL/brood](https://github.com/DevriesL/brood) (MIT, commit `515e669b3482`), a Codex-oriented skill using `collaboration.spawn_agent` / `fork_turns`; this is a second distillation rewritten for opencode primitives.
+
 ### plan-review-ceo
 
 CEO/founder-mode plan review. Challenge strategic foundations, find the 10x opportunity, rethink the problem statement, and expand scope when it creates a better product.

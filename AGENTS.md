@@ -63,6 +63,12 @@ it was distilled from in frontmatter `metadata.gstack-version`.
 **Do NOT** build automation (scripts/hooks) for this — it's a manual review workflow
 triggered by the user or this prompt.
 
+**brood** is a second distillation of [DevriesL/brood](https://github.com/DevriesL/brood) (MIT),
+a skill written for OpenAI Codex (`collaboration.spawn_agent` / `fork_turns`). The pinned
+upstream commit lives in `metadata.upstream-commit`; when touching the skill, compare it with
+the repo's latest commit and only port methodology — opencode has no `fork_turns: "all"`
+equivalent, so behavior around context inheritance is intentionally divergent, not stale.
+
 ### License
 
 MIT License - See LICENSE.txt
